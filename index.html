@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Happy Valentine's Day, Danet 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* --- Base Styles --- */
+    * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+    
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 50%, #ffd1dc 100%);
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      overflow-x: hidden;
+      /* Padding for iPhone "Home Bar" and status bar */
+      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;
+    }
+
+    /* --- Background Hearts --- */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .heart {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: floatHeart 10s linear infinite;
+    }
+    @keyframes floatHeart {
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* --- Header Section --- */
+    .container {
+      text-align: center;
+      padding: 40px 15px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .title {
+      font-family: 'Great Vibes', cursive;
+      /* Fluid font size: scales between 3rem and 6rem based on screen width */
+      font-size: clamp(3rem, 10vw, 6rem);
+      color: #e91e63;
+      text-shadow: 0 0 20px rgba(233,30,99,0.3);
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.5rem, 6vw, 2.2rem);
+      color: #c2185b;
+      margin-bottom: 40px;
+    }
+
+    /* --- Envelope --- */
+    .envelope-container {
+      perspective: 1000px;
+      margin: 40px auto;
+      width: clamp(280px, 90%, 340px);
+      height: 220px;
+      cursor: pointer;
+    }
+    .envelope {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .envelope.open { transform: rotateX(180deg); }
+    .envelope-front, .envelope-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 15px;
+      box-shadow: 0 15px 40px rgba(200,0,80,0.25);
+    }
+    .envelope-front {
+      background: linear-gradient(to bottom, #ff8fab, #ff5c8d);
+      z-index: 2;
+    }
+    .envelope-back {
+      background: #fff;
+      transform: rotateX(180deg);
+      padding: 20px;
+      color: #c2185b;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .seal {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70px;
+      height: 70px;
+      background: #fff0f5;
+      border: 2px solid #ff69b4;
+      border-radius: 50%;
+      z-index: 3;
+      font-size: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.9s;
+    }
+    .envelope.open .seal { transform: translate(-50%, -160%) scale(0.4) rotate(720deg); opacity: 0; }
+
+    /* --- Letter --- */
+    .letter-reveal {
+      display: none;
+      margin: 60px auto;
+      background: #fff;
+      border-radius: 30px;
+      padding: clamp(25px, 5vw, 55px);
+      box-shadow: 0 25px 70px rgba(255,105,180,0.2);
+      border: 2px solid #ffe4e6;
+      animation: popIn 1s ease-out;
+      max-width: 600px;
+      width: 90%;
+    }
+    .letter-reveal h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      color: #e91e63;
+      margin-bottom: 20px;
+    }
+    .letter-reveal p {
+      font-size: clamp(1rem, 4vw, 1.2rem);
+      line-height: 1.7;
+      color: #444;
+      margin: 15px 0;
+    }
+    .sign {
+      font-size: 42px;
+      color: #c2185b;
+      font-family: 'Dancing Script', cursive;
+      margin-top: 30px;
+    }
+
+    /* --- CREATIVE GALLERY SECTION --- */
+    .gallery-section {
+      padding: 80px 15px;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 40px 40px 0 0;
+      margin-top: 60px;
+    }
+    .gallery-section h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      color: #e91e63;
+      margin-bottom: 50px;
+    }
+    .gallery-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: clamp(20px, 5vw, 40px);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .gallery-item {
+      background: white;
+      padding: 10px 10px 40px 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: transform 0.4s ease;
+      position: relative;
+      border: 1px solid #eee;
+      cursor: pointer;
+      /* Flexible width for phone screens */
+      width: clamp(260px, 85vw, 280px);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Tape Effect */
+    .gallery-item::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 25px;
+      background: rgba(255, 182, 193, 0.5);
+      backdrop-filter: blur(2px);
+      z-index: 5;
+    }
+
+    /* Rotation - Subtle on Mobile to prevent horizontal scroll */
+    .gallery-item:nth-child(odd) { transform: rotate(-2deg); }
+    .gallery-item:nth-child(even) { transform: rotate(2deg); }
+
+    .gallery-item:active, .gallery-item:hover {
+      transform: scale(1.05) rotate(0deg) !important;
+      z-index: 10;
+      box-shadow: 0 15px 40px rgba(233,30,99,0.2);
+    }
+
+    /* --- Lightbox --- */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    #lightbox img {
+      max-width: 100%;
+      max-height: 80%;
+      border: 5px solid white;
+      border-radius: 5px;
+    }
+
+    /* --- Animations --- */
+    @keyframes popIn { 
+      from { opacity:0; transform: scale(0.95) translateY(20px); } 
+      to { opacity:1; transform: scale(1) translateY(0); } 
+    }
+
+    /* Adjustments for smaller mobile screens */
+    @media (max-width: 380px) {
+      .envelope-container { height: 180px; }
+      .gallery-item img { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts-bg" id="hearts-bg"></div>
+
+  <div class="container">
+    <h1 class="title">Happy Valentine's Day! 💖</h1>
+    <p class="subtitle">To my most precious person, Danet 🥰</p>
+
+    <div class="envelope-container" id="envelope">
+      <div class="envelope" id="env">
+        <div class="envelope-front">
+          <div class="seal">💌</div>
+        </div>
+        <div class="envelope-back">
+          Tap to open, my love...
+        </div>
+      </div>
+    </div>
+
+    <div class="letter-reveal" id="letter">
+      <h2>To my love, Danet 💕</h2>
+      <p>Happy Valentine's Day, my everything! Today is Valentine's day and I want to say something to you.</p>
+      <p>Your smile melts me, your laugh is my favorite view, and holding your hand feels like home. Thank you for entering my life and accepting everything about me.</p>
+      <p>I can't wait to make more memories, spoil you with love, and be by your side forever. You're my heart, my joy, my forever Valentine. 🌹</p>
+      <p class="sign">All my love, always,<br>from Yimm 🫶</p>
+    </div>
+
+    <section class="gallery-section">
+      <h2>Our Sweet Memories 💞</h2>
+      <div class="gallery-container">
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="images/a1.jpg" alt="Memory 1">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="images/a2.jpg" alt="Memory 2">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="images/a3.jpg" alt="Memory 3">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="images/a4.jpg" alt="Memory 4">
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="lightbox" onclick="this.style.display='none'">
+    <img id="lightbox-img" src="" alt="Full view">
+  </div>
+
+  <script>
+    // Envelope click handling
+    document.getElementById('envelope').addEventListener('click', () => {
+      document.getElementById('env').classList.add('open');
+      const letter = document.getElementById('letter');
+      letter.style.display = 'block';
+      setTimeout(() => {
+        // Smooth scroll that works better on iOS
+        const yOffset = -100; 
+        const y = letter.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }, 500);
+    });
+
+    // Lightbox function
+    function openLightbox(element) {
+      const src = element.querySelector('img').src;
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    // Falling hearts generator
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = ['❤️','💗','💕','🫶','💞'][Math.floor(Math.random()*5)];
+      heart.style.left = Math.random() * 95 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 6) + 's';
+      heart.style.fontSize = (Math.random() * 0.8 + 1.2) + 'rem';
+      document.getElementById('hearts-bg').appendChild(heart);
+      setTimeout(() => heart.remove(), 9000);
+    }
+    
+    // Check if user is on mobile to adjust heart density for performance
+    const heartInterval = window.innerWidth < 768 ? 1000 : 600;
+    setInterval(createHeart, heartInterval);
+  </script>
+</body>
+</html>
